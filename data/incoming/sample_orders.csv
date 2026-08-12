@@ -1,0 +1,6 @@
+order_id,customer_id,product_id,quantity,unit_price,status,notes
+ORD-001,C001,P001,2,299,shipped,Express delivery
+ORD-002,C002,P002,1,499,pending,
+ORD-003,C003,P001,5,299,processing,Bulk order discount applied
+ORD-004,C001,P003,1,999,delivered,Gift wrap requested
+ORD-005,C004,P002,3,499,pending,

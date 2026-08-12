@@ -1,0 +1,4 @@
+customer_id,name,email,age,country
+C001,Harsh Jain,harsh@example.com,25,India
+C002,Rahul Sharma,rahul@example.com,30,India
+C003,Priya Singh,priya@example.com,28,India

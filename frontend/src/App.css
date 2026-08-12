@@ -1,0 +1,191 @@
+/* =========================================================
+   App-level layout — full-screen two-column dashboard
+   ========================================================= */
+
+.app-root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Ambient background blobs ---- */
+.app-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+}
+
+.app-blob-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  top: -200px;
+  left: -150px;
+  animation: blob-drift-1 18s ease-in-out infinite alternate;
+}
+
+.app-blob-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #a855f7, transparent 70%);
+  bottom: -100px;
+  right: 10%;
+  animation: blob-drift-2 22s ease-in-out infinite alternate;
+}
+
+.app-blob-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #3b82f6, transparent 70%);
+  top: 40%;
+  left: 50%;
+  animation: blob-drift-3 15s ease-in-out infinite alternate;
+  opacity: 0.1;
+}
+
+@keyframes blob-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(80px, 60px) scale(1.1); }
+}
+
+@keyframes blob-drift-2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-60px, -40px) scale(1.15); }
+}
+
+@keyframes blob-drift-3 {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to   { transform: translate(-45%, -55%) scale(1.2); }
+}
+
+/* ---- Main layout grid ---- */
+.app-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  height: 100%;
+  gap: 0;
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+/* ---- Left panel (chat) ---- */
+.app-left {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---- Right panel (tabs) ---- */
+.app-right {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---- Tab bar ---- */
+.app-tabs {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  flex-shrink: 0;
+  padding: 0 var(--space-2);
+}
+
+.app-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-fast);
+  position: relative;
+  white-space: nowrap;
+}
+
+.app-tab:hover {
+  color: var(--text-secondary);
+}
+
+.app-tab-active {
+  color: var(--accent-2);
+  border-bottom-color: var(--accent-2);
+}
+
+.app-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  animation: pulse 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ---- Tab body ---- */
+.app-tab-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-trace-panel,
+.app-diagram-panel,
+.app-history-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-clear-row {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.app-diagram-panel {
+  overflow-y: auto;
+  padding: var(--space-2) 0;
+}
+
+.app-history-panel {
+  overflow: hidden;
+}
+
+/* ---- Responsive: collapse right panel on small screens ---- */
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .app-right {
+    max-height: 320px;
+  }
+}

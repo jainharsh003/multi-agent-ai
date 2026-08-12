@@ -1,0 +1,31 @@
+source_name: customer
+
+file_type: csv
+
+delimiter: ","
+
+fields:
+  customer_id:
+    type: string
+    required: true
+
+  name:
+    type: string
+    required: true
+
+  email:
+    type: string
+    required: true
+    format: email
+
+  age:
+    type: integer
+    required: false
+    default: 0
+    min: 0
+    max: 120
+
+  country:
+    type: string
+    required: false
+    default: India

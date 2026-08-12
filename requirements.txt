@@ -1,0 +1,16 @@
+langgraph
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+fastapi
+uvicorn[standard]
+websockets
+python-multipart
+pydantic
+pydantic-settings
+pandas
+pyyaml
+python-dotenv
+pytest
+httpx

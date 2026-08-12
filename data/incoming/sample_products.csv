@@ -1,0 +1,6 @@
+product_id,name,category,price,stock,sku
+P001,Wireless Headphones,Electronics,299,120,SKU-WH-001
+P002,Bluetooth Speaker,Electronics,499,85,SKU-BS-002
+P003,Mechanical Keyboard,Electronics,999,40,SKU-MK-003
+P004,Notebook A5,Stationery,49,500,SKU-NB-004
+P005,USB-C Cable 2m,Accessories,99,300,SKU-UC-005

@@ -1,0 +1,39 @@
+source_name: order
+
+file_type: csv
+
+delimiter: ","
+
+fields:
+  order_id:
+    type: string
+    required: true
+
+  customer_id:
+    type: string
+    required: true
+
+  product_id:
+    type: string
+    required: true
+
+  quantity:
+    type: integer
+    required: true
+    min: 1
+    max: 10000
+
+  unit_price:
+    type: integer
+    required: true
+    min: 0
+
+  status:
+    type: string
+    required: false
+    default: pending
+
+  notes:
+    type: string
+    required: false
+    default: ""

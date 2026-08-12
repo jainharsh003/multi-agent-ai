@@ -1,0 +1,7 @@
+customer_id,name,email,age,country
+C001,Alice Johnson,alice@example.com,28,India
+C002,Bob Smith,NOT_AN_EMAIL,34,USA
+C003,Charlie Patel,charlie@demo.net,999,India
+C004,,diana.lee@mail.com,45,UK
+C005,Ethan Kumar,ethan@service.io,31,India
+C001,Alice Johnson,alice@example.com,28,India
